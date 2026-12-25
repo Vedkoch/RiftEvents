@@ -1,0 +1,175 @@
+# All player-facing text. MiniMessage format (https://docs.advntr.dev/minimessage/format.html).
+# {placeholders} are replaced by the plugin; unknown placeholders are left as written.
+prefix: "<dark_purple>[<light_purple>Rift<dark_purple>] <gray>"
+
+help:
+  - "<light_purple><bold>RiftEvents <gray>- commands"
+  - "<yellow>/rift <gray>- open the rift menu"
+  - "<yellow>/rift list <gray>- active rifts"
+  - "<yellow>/rift status [id] <gray>- details of a rift"
+  - "<yellow>/rift locate <gray>- find the nearest portal"
+  - "<yellow>/rift leave <gray>- leave the rift you are in"
+  - "<yellow>/rift start [type] <gray>- (admin) open a rift at a random location"
+  - "<yellow>/rift force [type] <gray>- (admin) open a rift at your location, ignoring limits"
+  - "<yellow>/rift stop [id|all] <gray>- (admin) cancel rifts"
+  - "<yellow>/rift reload <gray>- (admin) reload the configuration"
+  - "<yellow>/rift admin <complete|tp|kick|pause|resume|stats> <gray>- (admin) tools"
+
+general:
+  no-permission: "<red>You do not have permission to do that."
+  player-only: "<red>This command can only be used by a player."
+  reloaded: "<green>Configuration reloaded. <gray>({warnings} warnings)"
+  reload-failed: "<red>Reload failed with {count} error(s); the previous configuration stays active:"
+
+rift:
+  started: "<green>Rift {name} <gray>(id <white>{id}<gray>) opened at <white>{location}<gray>."
+  unknown-type: "<red>Unknown rift type '{type}'."
+  cap-reached: "<red>The maximum number of simultaneous rifts is already open."
+  no-types: "<red>No rift type is enabled."
+  no-location: "<red>Could not find a safe location. Try again."
+  busy: "<red>Another rift is still looking for a location."
+  stopped: "<yellow>Rift {name} <gray>({id}) was cancelled."
+  stopped-all: "<yellow>Cancelled {count} rift(s)."
+  stop-none: "<red>There is no rift to stop."
+  not-found: "<red>No rift with id '{id}'."
+
+list:
+  header: "<light_purple>Active rifts <gray>({count}):"
+  entry: "<gray>- <white>{id} {name} <gray>| {state} | <white>{players}/{max} <gray>players | portal {time}"
+  empty: "<gray>No active rifts. The next one opens in about <white>{next}<gray>."
+
+status:
+  none: "<gray>Active rifts: <white>{count} <gray>| next in <white>{next} <gray>| paused: <white>{paused}"
+  rift:
+    - "<light_purple>Rift <white>{id} <gray>- {name} ({rarity}<gray>)"
+    - "<gray>State: <white>{state} <gray>| Difficulty: <white>{difficulty}"
+    - "<gray>Players: <white>{players}/{max} <gray>| Enemies: <white>{enemies}"
+    - "<gray>Challenge {step}/{steps}: <white>{challenge} <gray>- {progress}"
+    - "<gray>Portal: <white>{time} <gray>| Time left: <white>{timeleft}"
+    - "<gray>Location: <white>{location}"
+
+state:
+  name:
+    open: "<green>Open"
+    starting: "<yellow>Starting"
+    active: "<gold>In progress"
+    completed: "<aqua>Completed"
+    failed: "<red>Failed"
+    expired: "<gray>Expired"
+    cancelled: "<gray>Cancelled"
+  starting: "<yellow>The rift stabilises... the challenges begin in <white>{time}<yellow>."
+  active: "<gold>The rift is active! Complete every challenge before time runs out."
+  closing: "<gray>The rift collapses in <white>{time}<gray>."
+
+end-reason:
+  time-limit: "time ran out"
+  challenge-failed: "a challenge was lost"
+
+announce:
+  spawn: "<light_purple>A {rarity} <light_purple>rift has torn open: {name} <gray>near <white>{location}<gray>! Find the portal and enter it."
+  countdown: "<gray>{name} <gray>closes in <white>{time}<gray>."
+  completed: "<green>{name} <green>was conquered by <white>{names}<green>!"
+  failed: "<red>The rift collapsed - {reason}."
+  expired: "<gray>{name} <gray>faded away unused."
+  cancelled: "<gray>{name} <gray>was closed by an administrator."
+
+title:
+  spawn:
+    title: "{name}"
+    subtitle: "<gray>A rift opened near <white>{location}"
+  challenge:
+    title: "<gold>{challenge}"
+    subtitle: "<gray>{description} <dark_gray>({index}/{total})"
+  completed:
+    title: "<green><bold>RIFT CONQUERED"
+    subtitle: "<gray>{name}"
+
+bar:
+  portal: "{name} <gray>- portal closes in <white>{time}"
+  challenge: "<gold>{challenge} <gray>- {status}"
+  starting: "<yellow>The rift is stabilising..."
+
+hologram:
+  open:
+    - "{name}"
+    - "<gray>Enter before it closes: <white>{time}"
+    - "<gray>Players inside: <white>{players}/{max}"
+  closed:
+    - "{name}"
+    - "<red>Portal sealed"
+
+actionbar:
+  running: "<gold>{challenge}<gray>: {status} <dark_gray>| <gray>Time <white>{time} <dark_gray>| <red>\u2764 <white>{lives}"
+
+enter:
+  success: "<light_purple>You step through the portal into {name}<light_purple>."
+  preparing: "<gray>The rift is forming... you will be pulled in shortly."
+  full: "<red>This rift is full."
+  closed: "<red>The portal has already sealed."
+  in-rift: "<red>You are already inside a rift."
+  no-permission: "<red>You may not enter rifts."
+  arena-unavailable: "<red>No arena is available right now. Try again later."
+  teleport-failed: "<red>The teleport was blocked."
+
+leave:
+  left: "<gray>You left the rift."
+  not-in-rift: "<red>You are not inside a rift."
+
+death:
+  respawn: "<red>You fell! <gray>Lives left: <white>{lives}"
+  eliminated: "<red>You ran out of lives and were thrown out of the rift."
+
+arena:
+  command-blocked: "<red>You cannot use that command inside a rift. Use <yellow>/rift leave <red>to get out."
+
+challenge:
+  start: "<gold>Challenge {index}/{total}: <white>{challenge} <gray>- {description}"
+  complete: "<green>Challenge complete: <white>{challenge}"
+  checkpoint: "<green>Checkpoint reached"
+  status:
+    kill: "Defeated <white>{done}/{total}"
+    miniboss: "Boss health <white>{health}%"
+    survive: "Survive for <white>{remaining}"
+    find: "Relics found <white>{done}/{total}"
+    activate: "Pylons activated <white>{done}/{total}"
+    collect: "Shards collected <white>{done}/{total}"
+    parkour: "Finished: <white>{done}"
+    defend: "Core <white>{health}/{max} <gray>| <white>{remaining}"
+  hint:
+    hot: "<red>\U0001F525 Burning hot - a relic is very close!"
+    warm: "<gold>Warm - you are getting closer"
+    cold: "<aqua>Cold - keep searching"
+
+defend:
+  hologram:
+    - "<gold>Rift Core"
+    - "<white>{health}<gray>/<white>{max}"
+
+reward:
+  received: "<green>Reward <gray>({kind}<gray>): <white>{label}"
+  kind:
+    participation: "participation"
+    completion: "completion"
+    first-completion: "first completion"
+    bonus: "bonus"
+
+locate:
+  disabled: "<red>Locating rifts is disabled."
+  none: "<gray>There is no open rift in this world."
+  cooldown: "<red>Wait {time}s before locating again."
+  result:
+    exact: "<light_purple>Nearest rift: {name} <gray>at <white>{x}, {y}, {z} <gray>({distance} blocks away)."
+    approximate: "<light_purple>Nearest rift: {name} <gray>about <white>{approx} blocks <gray>to the <white>{direction}<gray>."
+    direction: "<light_purple>Nearest rift: {name} <gray>lies to the <white>{direction}<gray>."
+
+admin:
+  usage: "<gray>/rift admin <complete|tp|kick|pause|resume|stats> [id|player]"
+  completed: "<green>Rift {id} was completed."
+  cannot-complete: "<red>Rift {id} cannot be completed right now (nobody has entered or it already ended)."
+  teleported: "<gray>Teleported to rift {id}."
+  not-in-rift: "<red>{player} is not in a rift."
+  kicked: "<yellow>{player} was removed from their rift."
+  paused: "<yellow>Scheduled rifts are paused."
+  resumed: "<green>Scheduled rifts resumed."
+  stats-loading: "<gray>Statistics are still loading, try again."
+  stats: "<light_purple>{player}<gray>: entered <white>{entered}<gray>, completed <white>{completed}<gray>, failed <white>{failed}<gray>, kills <white>{kills}<gray> (bosses <white>{bosses}<gray>), objectives <white>{objectives}<gray>, rewards <white>{rewards}"

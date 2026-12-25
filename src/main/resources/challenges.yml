@@ -1,0 +1,150 @@
+# Challenge definitions - the building blocks used by rifts.yml. Combine them freely.
+# type: KILL | MINIBOSS | SURVIVE | FIND | ACTIVATE | PARKOUR | DEFEND | COLLECT
+#
+# Common combat keys (KILL, SURVIVE, DEFEND, and MINIBOSS minions):
+#   enemies: {enemy_id: weight}   weighted enemy pool (ids from enemies.yml)
+#   spawn-interval-ticks, batch, max-alive
+# KILL:     count
+# MINIBOSS: boss (enemy id), optional enemies (minions)
+# SURVIVE:  duration-seconds, optional ramp-seconds (one extra enemy per wave every N seconds)
+# FIND:     count, material (small block hidden around the arena; right-click it, action bar shows hot/cold)
+# ACTIVATE: count, material, activated-material (right-click each one)
+# COLLECT:  amount (needed), scatter (how many are placed), material (an item; walk over them)
+# PARKOUR:  platforms, material, checkpoint-every, require: ANY | ALL
+# DEFEND:   duration-seconds, objective-health, objective-material, contact-radius, damage-per-contact-second
+challenges:
+  find_relics:
+    type: FIND
+    name: "Find the Relics"
+    description: "Search the cavern for hidden relics."
+    count: 3
+    material: AMETHYST_CLUSTER
+
+  activate_pylons:
+    type: ACTIVATE
+    name: "Awaken the Pylons"
+    description: "Right-click every pylon to activate it."
+    count: 3
+    material: LODESTONE
+    activated-material: EMERALD_BLOCK
+
+  collect_shards:
+    type: COLLECT
+    name: "Gather the Shards"
+    description: "Collect the glowing shards."
+    amount: 5
+    scatter: 7
+    material: AMETHYST_SHARD
+
+  parkour_ascent:
+    type: PARKOUR
+    name: "Parkour Ascent"
+    description: "Reach the golden platform at the end of the course."
+    platforms: 14
+    material: QUARTZ_BLOCK
+    checkpoint-every: 4
+    require: ANY
+
+  clear_the_nest:
+    type: KILL
+    name: "Clear the Nest"
+    description: "Eliminate the rift creatures."
+    count: 12
+    spawn-interval-ticks: 50
+    batch: 3
+    max-alive: 8
+    enemies: { rift_zombie: 5, rift_skeleton: 3, rift_spider: 2 }
+
+  ancient_hall:
+    type: KILL
+    name: "The Ancient Hall"
+    description: "Defeat the ancient warriors."
+    count: 16
+    spawn-interval-ticks: 60
+    batch: 3
+    max-alive: 9
+    enemies: { ancient_revenant: 5, ancient_guardian: 2, ancient_wraith: 3 }
+
+  survive_the_swarm:
+    type: SURVIVE
+    name: "Survive the Swarm"
+    description: "Hold out until the rift stabilises."
+    duration-seconds: 60
+    ramp-seconds: 20
+    spawn-interval-ticks: 60
+    batch: 2
+    max-alive: 12
+    enemies: { rift_zombie: 4, rift_skeleton: 3, rift_spider: 3 }
+
+  defend_the_core:
+    type: DEFEND
+    name: "Defend the Core"
+    description: "Protect the beacon from the invaders."
+    duration-seconds: 75
+    objective-health: 200
+    objective-material: BEACON
+    contact-radius: 3.5
+    damage-per-contact-second: 2.0
+    spawn-interval-ticks: 70
+    batch: 2
+    max-alive: 10
+    enemies: { rift_zombie: 4, rift_spider: 3, chaos_imp: 1 }
+
+  void_gauntlet:
+    type: KILL
+    name: "Void Gauntlet"
+    description: "Cut down the void spawn."
+    count: 18
+    spawn-interval-ticks: 55
+    batch: 3
+    max-alive: 10
+    enemies: { void_stalker: 4, void_acolyte: 2, void_knight: 2 }
+
+  legendary_onslaught:
+    type: SURVIVE
+    name: "Legendary Onslaught"
+    description: "Survive the onslaught."
+    duration-seconds: 90
+    ramp-seconds: 15
+    spawn-interval-ticks: 50
+    batch: 3
+    max-alive: 14
+    enemies: { ancient_revenant: 3, void_stalker: 3, void_knight: 2, ancient_wraith: 2 }
+
+  boss_brute:
+    type: MINIBOSS
+    name: "Rift Warlord"
+    description: "Defeat the Rift Warlord."
+    boss: brute_warlord
+
+  boss_ancient:
+    type: MINIBOSS
+    name: "Ancient Champion"
+    description: "Defeat the Ancient Champion."
+    boss: ancient_champion
+    spawn-interval-ticks: 120
+    batch: 1
+    max-alive: 4
+    enemies: { ancient_revenant: 1 }
+
+  boss_chaos:
+    type: MINIBOSS
+    name: "Chaos Arbiter"
+    description: "Defeat the Chaos Arbiter."
+    boss: chaos_arbiter
+
+  boss_void:
+    type: MINIBOSS
+    name: "Void Reaper"
+    description: "Defeat the Void Reaper."
+    boss: void_reaper
+    spawn-interval-ticks: 140
+    batch: 1
+    max-alive: 4
+    enemies: { void_stalker: 1 }
+
+  boss_titan:
+    type: MINIBOSS
+    name: "Rift Titan"
+    description: "Defeat the Rift Titan."
+    boss: rift_titan

@@ -1,0 +1,136 @@
+# Rift types. Every rift type is fully independent: its own timers, arena, difficulty, challenges, rewards,
+# effects and spawn weight (rarity). Add or remove types freely.
+#
+#   enabled, weight          weight = chance relative to the other enabled types when a rift is scheduled
+#   rarity                   COMMON | UNCOMMON | RARE | EPIC | LEGENDARY (colours announcements; titles from title-min-rarity)
+#   display-name             MiniMessage text;  icon: GUI item;  bar-color: boss bar colour
+#   portal-particle          particle of the portal ring (must not need extra data)
+#   portal-duration-seconds  how long the portal stays open before anyone enters
+#   start-delay-seconds      delay between the first player entering and the challenges starting
+#   join-window-seconds      how long after the start new players may still enter
+#   time-limit-seconds       0 = unlimited; the rift fails when the time is up
+#   max-players
+#   difficulty / difficulty-label           informational + default for the multipliers below
+#   enemy-health-multiplier / enemy-damage-multiplier   (default = difficulty)
+#   arena                    template from arenas.yml
+#   challenges: mode SEQUENCE (in order) or RANDOM (pick N of the list), list: [ids from challenges.yml]
+#   reward-set               from rewards.yml
+#   effects                  potion effects applied to players inside (vanilla ids)
+#   worlds                   optional per-type override of spawn.worlds
+rifts:
+  common:
+    enabled: true
+    weight: 60
+    rarity: COMMON
+    display-name: "<green>Common Rift"
+    description: ["<gray>A small tear in space.", "<gray>Good for a quick expedition."]
+    icon: AMETHYST_SHARD
+    bar-color: GREEN
+    portal-particle: PORTAL
+    portal-duration-seconds: 300
+    start-delay-seconds: 15
+    join-window-seconds: 60
+    time-limit-seconds: 600
+    max-players: 6
+    difficulty: 1.0
+    difficulty-label: "Easy"
+    arena: crystal_cavern
+    challenges:
+      mode: SEQUENCE
+      list: [find_relics, clear_the_nest]
+    reward-set: common
+
+  ancient:
+    enabled: true
+    weight: 25
+    rarity: RARE
+    display-name: "<gold>Ancient Rift"
+    description: ["<gray>Ruins of a forgotten age.", "<gray>Expect fierce combat."]
+    icon: DEEPSLATE_BRICKS
+    bar-color: YELLOW
+    portal-particle: ENCHANT
+    portal-duration-seconds: 300
+    start-delay-seconds: 20
+    join-window-seconds: 60
+    time-limit-seconds: 900
+    max-players: 6
+    difficulty: 1.6
+    difficulty-label: "Hard"
+    arena: ancient_ruins
+    challenges:
+      mode: SEQUENCE
+      list: [ancient_hall, survive_the_swarm, boss_ancient]
+    reward-set: ancient
+    effects:
+      - { effect: weakness, amplifier: 0 }
+
+  chaos:
+    enabled: true
+    weight: 10
+    rarity: EPIC
+    display-name: "<light_purple>Chaos Rift"
+    description: ["<gray>Unstable and unpredictable.", "<gray>Challenges are chosen at random."]
+    icon: CRYING_OBSIDIAN
+    bar-color: PINK
+    portal-particle: REVERSE_PORTAL
+    portal-duration-seconds: 240
+    start-delay-seconds: 15
+    join-window-seconds: 45
+    time-limit-seconds: 900
+    max-players: 5
+    difficulty: 1.8
+    difficulty-label: "Unpredictable"
+    arena: chaos_realm
+    challenges:
+      mode: RANDOM
+      pick: 3
+      list: [find_relics, activate_pylons, collect_shards, parkour_ascent, clear_the_nest, survive_the_swarm, defend_the_core, boss_chaos]
+    reward-set: chaos
+
+  void:
+    enabled: true
+    weight: 4
+    rarity: EPIC
+    display-name: "<dark_purple>Void Rift"
+    description: ["<gray>A wound in reality.", "<gray>Only the strongest return."]
+    icon: OBSIDIAN
+    bar-color: PURPLE
+    portal-particle: SOUL_FIRE_FLAME
+    portal-duration-seconds: 240
+    start-delay-seconds: 20
+    join-window-seconds: 30
+    time-limit-seconds: 1200
+    max-players: 4
+    difficulty: 2.4
+    difficulty-label: "Extreme"
+    arena: void_platform
+    challenges:
+      mode: SEQUENCE
+      list: [activate_pylons, defend_the_core, void_gauntlet, boss_void]
+    reward-set: void
+    effects:
+      - { effect: slowness, amplifier: 0 }
+
+  legendary:
+    enabled: true
+    weight: 1
+    rarity: LEGENDARY
+    display-name: "<gold><bold>Legendary Rift"
+    description: ["<gray>Almost never seen.", "<gray>Its core holds unmatched treasure."]
+    icon: NETHER_STAR
+    bar-color: YELLOW
+    portal-particle: END_ROD
+    portal-duration-seconds: 420
+    start-delay-seconds: 30
+    join-window-seconds: 60
+    time-limit-seconds: 1500
+    max-players: 8
+    difficulty: 3.0
+    difficulty-label: "Legendary"
+    enemy-health-multiplier: 2.6
+    enemy-damage-multiplier: 2.2
+    arena: legendary_sanctum
+    challenges:
+      mode: SEQUENCE
+      list: [parkour_ascent, legendary_onslaught, defend_the_core, boss_titan]
+    reward-set: legendary

@@ -1,0 +1,47 @@
+name: RiftEvents
+version: ${version}
+main: dev.riftevents.RiftEventsPlugin
+api-version: '1.21'
+description: Dimensional rift events - portals, challenge arenas, enemies and rewards.
+authors: [Ifyouneedme_]
+commands:
+  rift:
+    description: RiftEvents main command
+    usage: /rift <start|stop|force|reload|list|status|locate|leave|admin>
+    aliases: [rifts, riftevents]
+permissions:
+  riftevents.use:
+    description: Open the rift GUIs and use /rift list, /rift status, /rift leave
+    default: true
+  riftevents.enter:
+    description: Enter rift portals
+    default: true
+  riftevents.locate:
+    description: Use /rift locate
+    default: true
+  riftevents.bypass:
+    description: Bypass arena restrictions (commands, game mode) while inside a rift
+    default: op
+  riftevents.admin.start:
+    description: /rift start
+    default: op
+  riftevents.admin.stop:
+    description: /rift stop
+    default: op
+  riftevents.admin.force:
+    description: /rift force
+    default: op
+  riftevents.admin.reload:
+    description: /rift reload
+    default: op
+  riftevents.admin:
+    description: /rift admin and everything else
+    default: op
+    children:
+      riftevents.admin.start: true
+      riftevents.admin.stop: true
+      riftevents.admin.force: true
+      riftevents.admin.reload: true
+      riftevents.use: true
+      riftevents.locate: true
+      riftevents.bypass: true

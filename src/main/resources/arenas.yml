@@ -1,0 +1,93 @@
+# Arena templates. Every block an arena places is tracked and removed again when the rift ends.
+# Coordinates are relative to the arena centre; y: 0 is the feet level, so a floor uses y: -1.
+#
+# layers:  shape DISK (filled circle) | RING (1-block-high circle) | WALL (ring with "height")
+#          | PILLARS (count evenly spaced pillars on a circle) | BOX (min/max corner offsets)
+#          Use "material: X" or a weighted "materials: {X: 5, Y: 1}".
+# spawn-offset: where players arrive (keep it at least 3 blocks away from the centre, objectives use the centre)
+# light: invisible light blocks (level 0-15) on a grid at the given height
+# particles / sounds / effects: ambience for players inside (sounds are vanilla sound ids)
+arenas:
+  crystal_cavern:
+    name: "Crystal Cavern"
+    radius: 20
+    spawn-offset: [0, 0, 9]
+    layers:
+      - { shape: DISK, radius: 20, y: -1, materials: { CALCITE: 6, SMOOTH_BASALT: 3, AMETHYST_BLOCK: 1 } }
+      - { shape: WALL, radius: 20, y: 0, height: 7, materials: { AMETHYST_BLOCK: 3, CALCITE: 2, SMOOTH_BASALT: 2 } }
+      - { shape: PILLARS, radius: 11, y: 0, height: 5, count: 6, material: AMETHYST_BLOCK }
+    light: { level: 12, height: 9, spacing: 7 }
+    time: 18000
+    weather: CLEAR
+    particles:
+      - { particle: END_ROD, count: 2, offset: [6, 3, 6], speed: 0.01, interval-ticks: 20 }
+    sounds:
+      - { sound: block.amethyst_block.chime, volume: 0.6, pitch: 1.0, interval-ticks: 120 }
+
+  ancient_ruins:
+    name: "Ancient Ruins"
+    radius: 24
+    spawn-offset: [0, 0, 11]
+    layers:
+      - { shape: DISK, radius: 24, y: -1, materials: { DEEPSLATE_BRICKS: 6, CRACKED_DEEPSLATE_BRICKS: 3, MOSSY_COBBLESTONE: 1 } }
+      - { shape: WALL, radius: 24, y: 0, height: 8, materials: { POLISHED_BLACKSTONE_BRICKS: 4, CRACKED_POLISHED_BLACKSTONE_BRICKS: 2 } }
+      - { shape: PILLARS, radius: 14, y: 0, height: 6, count: 8, material: CHISELED_DEEPSLATE }
+      - { shape: RING, radius: 8, y: 0, material: DEEPSLATE_BRICK_SLAB }
+    light: { level: 9, height: 10, spacing: 8 }
+    time: 14000
+    weather: RAIN
+    particles:
+      - { particle: ASH, count: 8, offset: [8, 4, 8], speed: 0.02, interval-ticks: 20 }
+    sounds:
+      - { sound: ambient.cave, volume: 0.7, pitch: 0.9, interval-ticks: 400 }
+
+  chaos_realm:
+    name: "Chaos Realm"
+    radius: 22
+    spawn-offset: [0, 0, 10]
+    layers:
+      - { shape: DISK, radius: 22, y: -1, materials: { MAGENTA_GLAZED_TERRACOTTA: 2, PURPLE_CONCRETE: 3, CRYING_OBSIDIAN: 2, BLACKSTONE: 3 } }
+      - { shape: WALL, radius: 22, y: 0, height: 7, materials: { PURPLE_STAINED_GLASS: 2, OBSIDIAN: 3, CRYING_OBSIDIAN: 1 } }
+      - { shape: PILLARS, radius: 13, y: 0, height: 7, count: 5, materials: { OBSIDIAN: 3, CRYING_OBSIDIAN: 1 } }
+    light: { level: 10, height: 9, spacing: 7 }
+    time: 18000
+    weather: CLEAR
+    particles:
+      - { particle: REVERSE_PORTAL, count: 6, offset: [8, 3, 8], speed: 0.05, interval-ticks: 10 }
+    sounds:
+      - { sound: block.portal.ambient, volume: 0.6, pitch: 1.0, interval-ticks: 200 }
+
+  void_platform:
+    name: "Void Platform"
+    radius: 26
+    spawn-offset: [0, 0, 12]
+    layers:
+      - { shape: DISK, radius: 26, y: -1, materials: { OBSIDIAN: 4, BLACKSTONE: 3, END_STONE_BRICKS: 2 } }
+      - { shape: WALL, radius: 26, y: 0, height: 5, materials: { CRYING_OBSIDIAN: 1, OBSIDIAN: 4 } }
+      - { shape: PILLARS, radius: 16, y: 0, height: 8, count: 8, material: PURPUR_PILLAR }
+    light: { level: 6, height: 10, spacing: 8 }
+    time: 18000
+    weather: CLEAR
+    particles:
+      - { particle: PORTAL, count: 10, offset: [8, 3, 8], speed: 0.4, interval-ticks: 10 }
+    sounds:
+      - { sound: ambient.basalt_deltas.mood, volume: 0.6, pitch: 0.8, interval-ticks: 300 }
+    effects:
+      - { effect: darkness, amplifier: 0 }
+
+  legendary_sanctum:
+    name: "Legendary Sanctum"
+    radius: 28
+    spawn-offset: [0, 0, 13]
+    layers:
+      - { shape: DISK, radius: 28, y: -1, materials: { POLISHED_BLACKSTONE_BRICKS: 6, GOLD_BLOCK: 1, CHISELED_POLISHED_BLACKSTONE: 2 } }
+      - { shape: WALL, radius: 28, y: 0, height: 9, materials: { GILDED_BLACKSTONE: 1, POLISHED_BLACKSTONE_BRICKS: 5 } }
+      - { shape: PILLARS, radius: 17, y: 0, height: 8, count: 10, material: QUARTZ_PILLAR }
+      - { shape: RING, radius: 10, y: -1, material: GOLD_BLOCK }
+    light: { level: 13, height: 11, spacing: 8 }
+    time: 6000
+    weather: CLEAR
+    particles:
+      - { particle: END_ROD, count: 3, offset: [8, 4, 8], speed: 0.02, interval-ticks: 15 }
+    sounds:
+      - { sound: block.beacon.ambient, volume: 0.6, pitch: 1.0, interval-ticks: 160 }

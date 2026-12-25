@@ -1,0 +1,149 @@
+# ============================================================================
+# RiftEvents - main configuration
+# Other files: rifts.yml, challenges.yml, enemies.yml, rewards.yml, arenas.yml, messages.yml
+# Use /rift reload after editing. A reload with errors keeps the previous config.
+# ============================================================================
+
+scheduler:
+  enabled: true
+  min-interval-seconds: 1800      # a new rift is scheduled every min..max seconds
+  max-interval-seconds: 3600
+  max-concurrent-rifts: 3         # simultaneous rifts (admin /rift force ignores this)
+  min-online-players: 1           # scheduled rifts only open with at least this many players online
+
+spawn:
+  worlds: [world]                 # worlds where rifts may appear (a rift type can override with "worlds")
+  min-radius: 200                 # distance from the world spawn
+  max-radius: 3000
+  attempts: 20                    # location search attempts before giving up
+  min-distance-between-rifts: 300
+  blocked-biomes:                 # lowercase biome keys, e.g. deep_ocean
+    - ocean
+    - deep_ocean
+    - cold_ocean
+    - deep_cold_ocean
+    - frozen_ocean
+    - deep_frozen_ocean
+    - lukewarm_ocean
+    - deep_lukewarm_ocean
+    - warm_ocean
+    - river
+    - frozen_river
+
+portal:
+  radius: 2.0                     # walk this close to the portal to enter
+  countdown-marks: [300, 120, 60, 30, 10, 5]   # seconds before the portal closes (global announcements)
+  beam: true                      # particle beam so the portal can be seen from far away
+
+announcements:
+  global: true                    # broadcast spawn / countdown / completion to everyone
+  reveal-location: REGION         # NONE | REGION (rounded to 100 blocks) | EXACT
+  title-min-rarity: RARE          # COMMON | UNCOMMON | RARE | EPIC | LEGENDARY
+  sound: block.end_portal.spawn
+  bossbar: ALL                    # who sees the portal countdown bar: ALL | NEARBY | NONE
+  bossbar-nearby-radius: 128
+
+arena:
+  world-name: rift_arenas         # void world created by the plugin. Never use a real world here!
+  purge-on-startup: true          # delete leftovers of a crashed run (only if the world has the RiftEvents marker file)
+  slot-spacing: 512               # distance between simultaneous arenas
+  max-slots: 32
+  blocks-per-tick: 3000           # arena build / cleanup speed
+  empty-grace-seconds: 30         # an empty rift is closed after this long
+  lives: 3                        # deaths before a player is removed (0 = unlimited)
+  keep-inventory: true            # no item loss on death inside a rift
+  pvp: false
+  force-survival: true            # players are switched to survival inside a rift and restored afterwards
+  close-delay-seconds: 15         # how long the arena stays open after a win
+  fail-close-delay-seconds: 8
+  allowed-commands: [rift]        # commands usable inside a rift (riftevents.bypass ignores this)
+
+performance:
+  tick-interval: 10               # ticks between rift updates (2-20)
+  max-enemies-per-rift: 30
+  max-enemies-total: 80           # across all rifts
+  ability-interval: 20            # ticks between ability checks
+  retarget-interval: 40
+
+scaling:
+  per-extra-player-health: 0.25   # enemy health +25% per additional player
+  per-extra-player-damage: 0.10
+
+rewards:
+  require-presence: true          # completion rewards only for players still inside when the rift is won
+
+storage:
+  type: sqlite                    # sqlite | mysql  (MySQL falls back to SQLite if unreachable)
+  sqlite-file: rift-data.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: riftevents
+    username: root
+    password: ""
+    use-ssl: false
+
+locate:
+  enabled: true
+  mode: DIRECTION                 # EXACT (coords + distance) | APPROXIMATE (distance to 50 blocks) | DIRECTION
+  cooldown-seconds: 10
+
+# ---------------------------------------------------------------------------
+# GUI layout. Every value is optional; slots are 0-based inventory slots.
+# ---------------------------------------------------------------------------
+gui:
+  filler: BLACK_STAINED_GLASS_PANE
+  back:
+    material: ARROW
+    name: "<yellow>Back"
+  main:
+    title: "<dark_purple>Rift Events"
+    rows: 3
+    active:
+      slot: 11
+      material: ENDER_EYE
+      name: "<light_purple>Active Rifts <gray>({count})"
+    types:
+      slot: 13
+      material: NETHER_STAR
+      name: "<aqua>Rift Types & Rewards"
+    stats:
+      slot: 15
+      material: BOOK
+      name: "<green>Your Statistics"
+    close:
+      slot: 22
+      material: BARRIER
+  active:
+    title: "<dark_purple>Active Rifts"
+    rows: 6
+    content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+    entry-lore:
+      - "<gray>Rarity: {rarity}"
+      - "<gray>Difficulty: <white>{difficulty}"
+      - "<gray>Status: <white>{state}"
+      - "<gray>Players: <white>{players}/{max}"
+      - "<gray>Portal closes in: <white>{time}"
+      - ""
+      - "<yellow>Click for details"
+  details:
+    title: "<dark_purple>Rift {id} <gray>- {name}"
+    rows: 4
+    slots:
+      info: 4
+      difficulty: 10
+      objectives: 12
+      participants: 14
+      time: 16
+      rewards: 22
+      locate: 24
+  types:
+    title: "<dark_purple>Rift Types"
+    rows: 5
+    content-slots: [11, 12, 13, 14, 15, 20, 21, 22, 23, 24]
+  rewards:
+    title: "<dark_purple>Rewards: {name}"
+    rows: 6
+  stats:
+    title: "<dark_purple>Your Rift Statistics"
+    rows: 3
